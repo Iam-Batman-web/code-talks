@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-primary-light: #a78bfa;
+
+  --color-dark-bg: #0f172a;
+  --color-dark-sidebar: #1e293b;
+
+  --color-danger: #ef4444;
+  --color-success: #22c55e;
+
+  --font-display: "Clash Display", sans-serif;
+}
+
+:root {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer components {
+
+  /* Layout & Containers */
+  .card {
+    @apply bg-dark-sidebar p-8 rounded-2xl shadow-xl border border-gray-800;
+  }
+
+  .divider {
+    @apply h-px bg-gray-800 my-6;
+  }
+
+  /* Form Elements */
+  .label {
+    @apply block text-sm font-medium text-gray-300 mb-2;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-bg border border-gray-700 rounded-lg px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-white font-medium py-2.5 px-5 rounded-lg transition-colors focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-700 hover:bg-gray-600 text-white font-medium py-2.5 px-5 rounded-lg transition-colors focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-dark-bg disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply text-gray-400 hover:text-white hover:bg-gray-800 p-2 rounded-lg transition-colors;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm;
+  }
+
+  /* Manually defined animations instead of plugin classes */
+  .modal-content {
+    @apply bg-dark-sidebar rounded-2xl border border-gray-700 shadow-2xl w-full max-w-lg p-6;
+    animation: fadeInZoom 0.2s ease-out forwards;
+  }
+
+  /* Badges */
+  .badge {
+    @apply px-2 py-0.5 rounded text-xs font-medium border;
+  }
+
+  .badge-primary {
+    @apply bg-primary/10 text-primary-light border-primary/20;
+  }
+
+  /* Custom Animations Keyframes */
+  @keyframes fadeInZoom {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+}
+
+/* Background Animations */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
